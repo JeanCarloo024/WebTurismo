@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WayPath – Descubre el Perú</title>
+    <meta name="description" content="WayPath es tu agencia de viajes digital para explorar los mejores destinos del Perú. Reserva paquetes, gestiona tus viajes y vive experiencias únicas.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/shared.css">
+    <link rel="stylesheet" href="css/index.css">
+    <link rel="stylesheet" href="css/accesibilidad.css">
+</head>
+<body>
+<a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+
+<div id="google_translate_element" class="traductor-widget"></div>
+
+<div class="accessibility-widget">
+    <button id="btn-aumentar-texto" aria-label="Aumentar tamaño de texto" title="Texto grande"><i class="fa-solid fa-plus"></i></button>
+    <button id="btn-reducir-texto"  aria-label="Reducir tamaño de texto"  title="Texto normal"><i class="fa-solid fa-minus"></i></button>
+    <button id="btn-alto-contraste" aria-label="Modo oscuro"               title="Modo oscuro"><i class="fa-solid fa-moon"></i></button>
+</div>
+
+<header class="wp-navbar" role="banner">
+    <div class="nav-inner">
+        <a href="index.html" class="wp-logo" aria-label="WayPath inicio">Way<span class="accent">Path</span></a>
+
+        <nav class="wp-nav-links" role="navigation" aria-label="Menú principal">
+            <a href="servicios.html"  class="nav-link">Nuestros servicios</a>
+            <a href="Destinos.html"   class="nav-link">Destinos</a>
+            <a href="compras.html"    class="nav-link">Mis compras</a>
+            <a href="reseñas.html"    class="nav-link">Nuestras reseñas</a>
+            <a href="contacto.html"   class="nav-link">Contacto</a>
+
+            <div class="wp-dropdown">
+                <button class="wp-dropdown-toggle" aria-haspopup="true" aria-expanded="false">
+                    <i class="fa-solid fa-chart-line" style="font-size:.8rem;"></i> Dashboards
+                    <i class="fa-solid fa-chevron-down chevron"></i>
+                </button>
+                <div class="wp-dropdown-menu" role="menu">
+                    <a href="dashboards/dashboard-ventas.html"    role="menuitem"><i class="fa-solid fa-chart-bar"></i> Rendimiento Comercial</a>
+                    <a href="dashboards/dashboard-marketing.html" role="menuitem"><i class="fa-solid fa-bullhorn"></i> Marketing y Tráfico</a>
+                </div>
+            </div>
+
+            <div class="wp-dropdown">
+                <button class="wp-dropdown-toggle" aria-haspopup="true" aria-expanded="false">
+                    <i class="fa-solid fa-rocket" style="font-size:.8rem;"></i> Landing Pages
+                    <i class="fa-solid fa-chevron-down chevron"></i>
+                </button>
+                <div class="wp-dropdown-menu" role="menu">
+                    <a href="landings_pages/landing-mancora.html" role="menuitem"><i class="fa-solid fa-umbrella-beach"></i> Escapada a Máncora</a>
+                    <a href="landings_pages/landing-guia.html"    role="menuitem"><i class="fa-solid fa-book-open"></i> Guía del Viajero</a>
+                </div>
+            </div>
+        </nav>
+
+        <a href="login.html" class="wp-btn-login desktop login-btn">
+            <i class="fa-regular fa-user"></i> Iniciar sesión
+        </a>
+
+        <button class="wp-hamburger" id="hamburger" aria-label="Abrir menú" aria-expanded="false">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+</header>
+
+<nav class="wp-mobile-menu" id="mobileMenu" role="navigation" aria-label="Menú móvil">
+    <a href="servicios.html"><i class="fa-solid fa-concierge-bell"></i> Nuestros servicios</a>
+    <a href="Destinos.html"><i class="fa-solid fa-map-location-dot"></i> Destinos</a>
+    <a href="compras.html"><i class="fa-solid fa-bag-shopping"></i> Mis compras</a>
+    <a href="reseñas.html"><i class="fa-solid fa-star"></i> Nuestras reseñas</a>
+    <a href="contacto.html"><i class="fa-solid fa-envelope"></i> Contacto</a>
+    <div class="mobile-divider"></div>
+    <a href="dashboards/dashboard-ventas.html"><i class="fa-solid fa-chart-bar"></i> Rendimiento Comercial</a>
+    <a href="dashboards/dashboard-marketing.html"><i class="fa-solid fa-bullhorn"></i> Marketing y Tráfico</a>
+    <a href="landings_pages/landing-mancora.html"><i class="fa-solid fa-umbrella-beach"></i> Escapada a Máncora</a>
+    <a href="landings_pages/landing-guia.html"><i class="fa-solid fa-book-open"></i> Guía del Viajero</a>
+    <div class="mobile-divider"></div>
+    <a href="login.html" class="mobile-login login-btn"><i class="fa-regular fa-user"></i> Iniciar sesión</a>
+</nav>
+
+<section class="hero" id="main-content" role="main">
+    <div class="hero-slider" id="heroSlider">
+        <div class="hero-slide active" style="background-image:url('Img/machupichu.jpg')"></div>
+        <div class="hero-slide"        style="background-image:url('Img/LAGOTITICACA.webp')"></div>
+        <div class="hero-slide"        style="background-image:url('Img/MANCORA.jpg')"></div>
+    </div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content animate-fadeup">
+        <span class="hero-tag"><i class="fa-solid fa-compass" aria-hidden="true"></i> <span data-i18n="home.hero.tag">Agencia de viajes digital</span></span>
+        <h1><span data-i18n="home.hero.title">Descubre la magia del Peru</span></h1>
+        <p data-i18n="home.hero.subtitle">Explora destinos, reserva paquetes y gestiona tu experiencia turística desde una sola plataforma.</p>
+        <div class="hero-ctas">
+            <a href="Destinos.html"  class="wp-btn wp-btn-primary"><i class="fa-solid fa-map" aria-hidden="true"></i> <span data-i18n="home.hero.primary">Explorar destinos</span></a>
+            <a href="servicios.html"  class="wp-btn wp-btn-secondary"><i class="fa-solid fa-suitcase-rolling" aria-hidden="true"></i> <span data-i18n="home.hero.secondary">Ver servicios</span></a>
+        </div>
+    </div>
+    <div class="hero-dots">
+        <button class="dot active" data-idx="0" aria-label="Slide 1"></button>
+        <button class="dot"        data-idx="1" aria-label="Slide 2"></button>
+        <button class="dot"        data-idx="2" aria-label="Slide 3"></button>
+    </div>
+    <div class="hero-stats">
+        <div class="stat"><span class="stat-num">+500</span><span class="stat-label" data-i18n="home.stats.destinations">Destinos</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="stat-num">+10k</span><span class="stat-label" data-i18n="home.stats.travelers">Viajeros</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="stat-num">4.9</span><span class="stat-label" data-i18n="home.stats.rating">Calificacion</span></div>
+    </div>
+</section>
+
+<main>
+<section class="section-destinations">
+    <div class="wp-container">
+        <div class="section-head animate-fadeup">
+            <span class="section-tag"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> <span data-i18n="home.destinations.tag">Destinos destacados</span></span>
+            <h2 class="section-title" data-i18n="home.destinations.title">Experiencias listas para reservar</h2>
+            <p class="section-sub" data-i18n="home.destinations.subtitle">Una selección inicial de rutas culturales, naturaleza y playa para planear tu próximo viaje.</p>
+        </div>
+        <div class="dest-grid">
+            <article class="dest-card animate-fadeup delay-1">
+                <div class="dest-img-wrap">
+                    <img src="Img/machupichu.jpg" alt="Machu Picchu" loading="lazy">
+                    <span class="dest-badge"><i class="fa-solid fa-location-dot"></i> Cusco</span>
+                </div>
+                <div class="dest-body">
+                    <h3><span data-i18n="home.featured.santuario_historico_de_machu">Santuario Histórico de Machu Picchu</span></h3>
+                    <p><span data-i18n="home.featured.recorre_la_imponente_maravilla">Recorre la imponente maravilla del mundo, obra maestra de la arquitectura inca enclavada en los Andes.</span></p>
+                    <a href="Destinos.html" class="dest-link"><span data-i18n="destinations.view">Ver destino</span> <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </article>
+            <article class="dest-card animate-fadeup delay-2">
+                <div class="dest-img-wrap">
+                    <img src="Img/nasca.jpg" alt="Líneas de Nasca" loading="lazy">
+                    <span class="dest-badge"><i class="fa-solid fa-location-dot"></i> Ica</span>
+                </div>
+                <div class="dest-body">
+                    <h3><span data-i18n="home.featured.enigma_de_las_lineas">Enigma de las Líneas de Nasca</span></h3>
+                    <p><span data-i18n="home.featured.sobrevuela_el_desierto_y">Sobrevuela el desierto y maravíllate con los gigantescos geoglifos trazados por antiguas culturas.</span></p>
+                    <a href="Destinos.html" class="dest-link"><span data-i18n="destinations.view">Ver destino</span> <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </article>
+            <article class="dest-card animate-fadeup delay-3">
+                <div class="dest-img-wrap">
+                    <img src="Img/caral.jpg" alt="Ciudad Sagrada de Caral" loading="lazy">
+                    <span class="dest-badge"><i class="fa-solid fa-location-dot"></i> Lima Provincias</span>
+                </div>
+                <div class="dest-body">
+                    <h3><span data-i18n="home.featured.origenes_en_la_ciudad">Orígenes en la Ciudad Sagrada de Caral</span></h3>
+                    <p><span data-i18n="home.featured.explora_la_civilizacion_mas">Explora la civilización más antigua de América y sus impresionantes construcciones milenarias.</span></p>
+                    <a href="Destinos.html" class="dest-link"><span data-i18n="destinations.view">Ver destino</span> <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </article>
+        </div>
+        <div style="text-align:center;margin-top:2.5rem;">
+            <a href="Destinos.html" class="wp-btn wp-btn-primary"><i class="fa-solid fa-compass" aria-hidden="true"></i> <span data-i18n="home.destinations.cta">Ver todos los destinos</span></a>
+        </div>
+    </div>
+</section>
+
+<section class="section-process">
+    <div class="wp-container process-grid">
+        <div>
+            <span class="section-tag"><i class="fa-solid fa-route" aria-hidden="true"></i> <span data-i18n="home.process.tag">Viaja en tres pasos</span></span>
+            <h2 class="section-title" data-i18n="home.process.title">De la inspiración a la compra sin perder el ritmo</h2>
+            <p class="section-sub" data-i18n="home.process.subtitle">WayPath conecta catálogo, reservas, pagos y compras para que el viajero tenga claridad desde la búsqueda hasta sus vouchers.</p>
+        </div>
+        <div class="process-steps">
+            <article class="process-step">
+                <span>01</span>
+                <h3 data-i18n="home.process.search">Explora</h3>
+                <p data-i18n="home.process.searchText">Compara destinos y paquetes con información clara.</p>
+            </article>
+            <article class="process-step">
+                <span>02</span>
+                <h3 data-i18n="home.process.book">Reserva</h3>
+                <p data-i18n="home.process.bookText">Selecciona fecha, pasajeros y disponibilidad real.</p>
+            </article>
+            <article class="process-step">
+                <span>03</span>
+                <h3 data-i18n="home.process.travel">Viaja</h3>
+                <p data-i18n="home.process.travelText">Recibe tickets, comprobantes y vouchers digitales.</p>
+            </article>
+        </div>
+    </div>
+</section>
+
+<section class="section-why">
+    <div class="wp-container">
+        <div class="section-head" style="text-align:center;">
+            <span class="section-tag"><i class="fa-solid fa-star" aria-hidden="true"></i> <span data-i18n="home.why.tag">Por que WayPath</span></span>
+            <h2 class="section-title" style="margin:0 auto;" data-i18n="home.why.title">Una plataforma pensada para viajeros reales</h2>
+        </div>
+        <div class="why-grid">
+            <div class="why-card">
+                <div class="why-icon" style="background:rgba(249,115,22,.1);color:var(--orange-500)"><i class="fa-solid fa-shield-halved"></i></div>
+                <h3 data-i18n="home.why.secure">Reserva segura</h3>
+                <p data-i18n="home.why.secureText">Autenticación, permisos y pagos preparados para operar con confianza.</p>
+            </div>
+            <div class="why-card">
+                <div class="why-icon" style="background:rgba(0,57,184,.1);color:var(--blue-500)"><i class="fa-solid fa-headset"></i></div>
+                <h3 data-i18n="home.why.support">Soporte al viajero</h3>
+                <p data-i18n="home.why.supportText">Acompañamiento antes, durante y después de cada experiencia.</p>
+            </div>
+            <div class="why-card">
+                <div class="why-icon" style="background:rgba(21,128,61,.1);color:#15803d"><i class="fa-solid fa-tags"></i></div>
+                <h3 data-i18n="home.why.prices">Precios transparentes</h3>
+                <p data-i18n="home.why.pricesText">Tarifas visibles y procesos comerciales trazables.</p>
+            </div>
+            <div class="why-card">
+                <div class="why-icon" style="background:rgba(139,92,246,.1);color:#7c3aed"><i class="fa-solid fa-mobile-screen"></i></div>
+                <h3 data-i18n="home.why.digital">Todo digital</h3>
+                <p data-i18n="home.why.digitalText">Perfil, reservas, pagos y compras desde cualquier dispositivo.</p>
+            </div>
+        </div>
+    </div>
+</section>
+</main>
+
+<footer class="wp-footer" role="contentinfo">
+    <div class="wp-footer-inner">
+        <div>
+            <span class="wp-footer-logo">Way<span class="accent">Path</span></span>
+            <p class="wp-footer-tagline">Tu agencia de viajes digital para explorar el Perú y el mundo con confianza.</p>
+        </div>
+        <div class="wp-footer-col">
+            <h4>Páginas</h4>
+            <a href="servicios.html">Nuestros servicios</a>
+            <a href="Destinos.html">Destinos</a>
+            <a href="compras.html">Mis compras</a>
+            <a href="reseñas.html">Nuestras reseñas</a>
+            <a href="contacto.html">Contacto</a>
+        </div>
+        <div class="wp-footer-col">
+            <h4>Legal</h4>
+            <a href="#">Privacidad</a>
+            <a href="#">Términos y condiciones</a>
+            <a href="#">Soporte</a>
+        </div>
+    </div>
+    <div class="wp-footer-bottom">
+        <span>© 2026 WayPath. Todos los derechos reservados.</span>
+        <div style="display:flex;gap:16px;">
+            <a href="#">Privacidad</a>
+            <a href="#">Términos</a>
+        </div>
+    </div>
+</footer>
+
+<script src="js/accesibilidad.js"></script>
+<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+<script>
+let currentSlide = 0;
+const slides = document.querySelectorAll('.hero-slide');
+const dots   = document.querySelectorAll('.dot');
+function goTo(n) {
+    slides[currentSlide].classList.remove('active');
+    dots[currentSlide].classList.remove('active');
+    currentSlide = (n + slides.length) % slides.length;
+    slides[currentSlide].classList.add('active');
+    dots[currentSlide].classList.add('active');
+}
+dots.forEach(d => d.addEventListener('click', () => goTo(+d.dataset.idx)));
+setInterval(() => goTo(currentSlide + 1), 5000);
+
+</script>
+<script src="js/navbar.js"></script>
+</body>
+</html>

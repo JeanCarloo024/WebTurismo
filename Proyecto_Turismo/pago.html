@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pago Seguro – WayPath</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link rel="stylesheet" href="css/shared.css">
+    <link rel="stylesheet" href="css/reserva.css">
+    <link rel="stylesheet" href="css/accesibilidad.css">
+</head>
+<body>
+<div id="google_translate_element" class="traductor-widget"></div>
+<div class="accessibility-widget">
+    <button id="btn-aumentar-texto" title="Texto grande"><i class="fa-solid fa-plus"></i></button>
+    <button id="btn-reducir-texto"  title="Texto normal"><i class="fa-solid fa-minus"></i></button>
+    <button id="btn-alto-contraste" title="Modo oscuro"><i class="fa-solid fa-moon"></i></button>
+</div>
+
+<header class="wp-navbar">
+    <div class="nav-inner">
+        <a href="index.html" class="wp-logo">Way<span class="accent">Path</span></a>
+        <div style="font-weight:600;color:var(--text-500);"><i class="fa-solid fa-lock"></i> <span data-i18n="payment.secureCheckout">Checkout Seguro</span></div>
+    </div>
+</header>
+
+<main class="reserva-section">
+    <div class="wp-container">
+        <div class="checkout-steps" aria-label="Progreso de compra">
+            <span><i class="fa-solid fa-calendar-check" aria-hidden="true"></i> <span data-i18n="booking.steps.booking">Reserva</span></span>
+            <span class="active"><i class="fa-solid fa-credit-card" aria-hidden="true"></i> <span data-i18n="booking.steps.payment">Pago</span></span>
+            <span><i class="fa-solid fa-ticket" aria-hidden="true"></i> <span data-i18n="booking.steps.purchase">Compra</span></span>
+        </div>
+        <div class="reserva-layout">
+
+            <div class="reserva-form-col">
+                <div class="checkout-panel">
+                    <div class="payment-unavailable" role="status">
+                        <i class="fa-solid fa-clock" aria-hidden="true"></i>
+                        <h2 data-i18n="payment.unavailable.title">Pago en línea temporalmente no disponible</h2>
+                        <p data-i18n="payment.unavailable.description">La integración con la pasarela de pago se encuentra en desarrollo. Tu reserva ha sido registrada y permanece pendiente de pago.</p>
+                        <div class="payment-method-preview" aria-label="Métodos de pago en preparación">
+                            <span><i class="fa-regular fa-credit-card" aria-hidden="true"></i> <span data-i18n="payment.future.card">Tarjeta</span></span>
+                            <span><i class="fa-solid fa-building-columns" aria-hidden="true"></i> <span data-i18n="payment.future.transfer">Transferencia</span></span>
+                            <span><i class="fa-solid fa-qrcode" aria-hidden="true"></i> <span data-i18n="payment.future.qr">QR</span></span>
+                        </div>
+                        <a class="wp-btn wp-btn-primary" href="cuenta.html#reservationsSection" data-i18n="payment.unavailable.back">Volver a mis reservas</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="reserva-summary-col">
+                <div class="summary-card">
+                    <h3 data-i18n="booking.summary.title">Resumen de reserva</h3>
+                    <img id="sumImg" src="Img/waypath-placeholder.svg" alt="" class="sum-img">
+                    <h4 id="sumDestino">—</h4>
+                    <p class="sum-loc" style="margin-bottom:12px;"><i class="fa-regular fa-calendar"></i> <span id="sumFecha">--</span></p>
+                    <div class="sum-divider"></div>
+                    <div class="sum-total-row">
+                        <span data-i18n="booking.summary.total">Total pendiente</span>
+                        <span id="sumTotal" style="color:var(--orange-500);">S/ 0</span>
+                    </div>
+                    <div class="sum-guarantee">
+                        <i class="fa-solid fa-circle-info"></i> <span data-i18n="payment.unavailable.status">Estado: pendiente de pago. No se ha creado una compra.</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</main>
+
+<script src="js/accesibilidad.js"></script>
+<script type="module" src="js/i18n.js"></script>
+<script type="module" src="js/pago.js"></script>
+<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+</body>
+</html>

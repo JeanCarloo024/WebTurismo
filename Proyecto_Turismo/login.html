@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar Sesión – WayPath</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/shared.css">
+    <link rel="stylesheet" href="css/login.css">
+    <link rel="stylesheet" href="css/accesibilidad.css">
+    <link rel="stylesheet" href="css/auth-integration.css">
+</head>
+<body class="login-body">
+<div class="accessibility-widget">
+    <button id="btn-aumentar-texto" title="Texto grande"><i class="fa-solid fa-plus"></i></button>
+    <button id="btn-reducir-texto"  title="Texto normal"><i class="fa-solid fa-minus"></i></button>
+    <button id="btn-alto-contraste" title="Modo oscuro"><i class="fa-solid fa-moon"></i></button>
+</div>
+<div id="google_translate_element" class="traductor-widget"></div>
+
+<div class="login-container">
+    <div class="left-panel">
+        <div class="logo-login">Way<span class="orange">Path</span></div>
+        <div class="overlay-content">
+            <h2 data-i18n="login.welcome">Bienvenido</h2>
+            <h1 data-i18n="login.again">de nuevo</h1>
+            <p data-i18n="login.intro">Inicia sesión y continúa planificando tu próxima aventura</p>
+        </div>
+    </div>
+    
+    <div class="right-panel">
+        <div class="top-actions">
+            <a href="index.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> <span data-i18n="common.back">Volver</span></a>
+            <div class="register-link">
+                <span data-i18n="login.noAccount">¿No tienes una cuenta?</span> <a id="registerFromLogin" href="registro.html" data-i18n="login.register">Regístrate</a>
+            </div>
+        </div>
+        
+        <h1 data-i18n="login.title">Iniciar Sesión</h1>
+        
+        <form id="loginForm">
+            <label for="email" data-i18n="auth.email">Correo electrónico</label>
+<input type="email" id="email" required maxlength="255" autocomplete="username">
+            
+            <label for="password" data-i18n="auth.password">Contraseña</label>
+<input type="password" id="password" required maxlength="128" autocomplete="current-password">
+            
+            <div class="forgot">
+                <a href="#" data-i18n="login.forgot">¿Olvidaste tu contraseña?</a>
+            </div>
+            
+            <p id="authMessage" role="status" aria-live="polite"></p>
+            <button type="submit" data-i18n="login.submit">Iniciar sesión</button>
+        </form>
+        
+        <div class="divider"></div>
+        
+        <div class="terms">
+            <i class="fa-solid fa-shield-check shield"></i>
+            <p data-i18n="login.terms">Al iniciar sesión aceptas nuestros Términos y Condiciones y nuestra Política de Privacidad.</p>
+        </div>
+    </div>
+</div>
+
+<script src="js/accesibilidad.js"></script>
+<script type="module" src="js/login.js"></script>
+<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+</body>
+</html>

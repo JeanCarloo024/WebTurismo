@@ -1,0 +1,25 @@
+/*
+  Capa de compatibilidad de accesibilidad.
+  Los tokens, temas y componentes globales viven en shared.css.
+*/
+
+body.high-contrast {
+    color-scheme: dark;
+}
+
+.accessibility-widget [data-font-size="small"] {
+    font-size: .78rem;
+}
+
+.accessibility-widget [data-font-size="normal"] {
+    font-size: .9rem;
+}
+
+.accessibility-widget [data-font-size="large"] {
+    font-size: 1.05rem;
+}
+
+@media (max-width: 560px) {
+    .wp-utility-bar .accessibility-widget,
+    .wp-utility-bar .traductor-widget { position: static; inset: auto; max-width: none; }
+}

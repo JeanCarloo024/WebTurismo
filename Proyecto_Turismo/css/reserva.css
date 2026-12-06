@@ -1,0 +1,233 @@
+
+.reserva-section { padding: 34px 0 88px; background: var(--bg-50); min-height: calc(100dvh - var(--navbar-h)); }
+
+.checkout-steps {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 22px;
+}
+
+.checkout-steps span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--surface-raised);
+    color: var(--text-muted);
+    font-weight: 800;
+    font-size: .88rem;
+}
+
+.checkout-steps span.active {
+    color: #fff;
+    background: linear-gradient(135deg, var(--blue-800), var(--orange-500));
+    border-color: transparent;
+    box-shadow: var(--shadow-sm);
+}
+
+.reserva-layout {
+    display: grid;
+    grid-template-columns: 1fr 380px;
+    gap: 32px;
+    align-items: start;
+}
+
+
+.checkout-panel {
+    background: var(--surface-raised);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 36px;
+    box-shadow: var(--shadow-sm);
+}
+.checkout-panel h2 { font-size: 1.4rem; font-weight: 800; color: var(--blue-900); margin-bottom: 8px; }
+.checkout-sub { font-size: 0.9rem; color: var(--text-500); margin-bottom: 32px; }
+
+
+.checkout-form { display: flex; flex-direction: column; gap: 32px; }
+.checkout-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+.form-section h3 { font-size: 1.1rem; font-weight: 700; color: var(--blue-900); margin-bottom: 16px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+.form-field { display: flex; flex-direction: column; gap: 6px; }
+.form-field label { font-size: 0.85rem; font-weight: 600; color: var(--text-700); }
+.form-label { font-size: 0.85rem; font-weight: 600; color: var(--text-700); }
+.reservation-travelers-count strong { color: var(--blue-900); font-size: 1.35rem; }
+
+.passenger-picker {
+    min-width: 0;
+    margin: 0;
+    padding: 20px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--bg-50);
+}
+.passenger-picker legend { padding: 0 8px; color: var(--blue-900); font-weight: 800; }
+.passenger-picker-help,
+.passenger-picker-status { color: var(--text-muted); font-size: .88rem; }
+.passenger-picker-status { min-height: 22px; margin: 12px 0; font-weight: 700; }
+.passenger-picker-status.is-error { color: var(--danger, #b42318); }
+.passenger-picker-list { display: grid; gap: 12px; }
+.passenger-option {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) minmax(150px, .65fr);
+    gap: 12px;
+    align-items: center;
+    padding: 14px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--surface-raised);
+}
+.passenger-option:has(.passenger-select:checked),
+.passenger-option.is-selected { border-color: var(--orange-500); }
+.passenger-option-main { min-width: 0; }
+.passenger-option-name { display: block; color: var(--blue-900); overflow-wrap: anywhere; }
+.passenger-option-meta { display: block; margin-top: 3px; color: var(--text-muted); font-size: .8rem; overflow-wrap: anywhere; }
+.passenger-option-controls { display: grid; gap: 8px; }
+.passenger-type { width: 100%; }
+.passenger-holder { display: flex; align-items: center; gap: 8px; color: var(--text-secondary); font-size: .82rem; font-weight: 700; }
+.passenger-option:not(.is-selected) .passenger-option-controls { opacity: .6; }
+.passenger-add-link { margin-top: 14px; }
+.principal-traveler { display: grid; gap: 10px; }
+.traveler-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.traveler-heading h3, .traveler-heading h4 { margin: 0; padding: 0; border: 0; }
+.principal-badge { display: inline-flex; align-items: center; gap: 7px; color: var(--success); font-weight: 800; }
+.principal-traveler > span { color: var(--text-secondary); overflow-wrap: anywhere; }
+.principal-traveler .wp-select { max-width: 240px; }
+.companion-list { display: grid; gap: 14px; margin-block: 14px; }
+.companion-card { min-width: 0; padding: 16px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface-raised); }
+.companion-card label { display: grid; gap: 6px; min-width: 0; color: var(--text-secondary); font-size: .86rem; font-weight: 700; }
+.remove-companion { min-height: 44px; border: 0; background: transparent; color: var(--danger); font-weight: 800; }
+.payment-unavailable { display: grid; justify-items: start; gap: 18px; }
+.payment-unavailable > i { font-size: 2rem; color: var(--orange-500); }
+.payment-unavailable h2 { margin: 0; }
+.payment-method-preview { display: flex; flex-wrap: wrap; gap: 10px; }
+.payment-method-preview > span { display: inline-flex; align-items: center; gap: 8px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 12px; color: var(--text-secondary); }
+
+
+.summary-card {
+    background: var(--surface-raised);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 24px;
+    box-shadow: var(--shadow-sm);
+    position: sticky;
+    top: 24px;
+}
+.summary-card h3 { font-size: 1.1rem; font-weight: 800; color: var(--blue-900); margin-bottom: 16px; }
+.sum-img { width: 100%; height: 160px; object-fit: cover; border-radius: var(--radius-md); margin-bottom: 16px; }
+.summary-card h4 { font-size: 1.1rem; font-weight: 700; color: var(--blue-900); margin-bottom: 4px; }
+.sum-loc { font-size: 0.8rem; color: var(--orange-500); display: flex; align-items: center; gap: 6px; }
+.sum-divider { height: 1px; background: var(--border); margin: 16px 0; }
+.sum-row { display: flex; justify-content: space-between; font-size: 0.88rem; color: var(--text-700); margin-bottom: 8px; }
+.sum-total-row { display: flex; justify-content: space-between; align-items: center; font-size: 1.1rem; font-weight: 800; color: var(--blue-900); }
+.sum-guarantee { margin-top: 20px; text-align: center; font-size: 0.8rem; color: var(--success); font-weight: 800; background: rgba(21,128,61,.12); padding: 10px; border-radius: var(--radius-sm); }
+.summary-note { margin-top: 12px; color: var(--text-muted); font-size: .8rem; text-align: center; }
+
+
+.metodos-pago { display: flex; flex-direction: column; gap: 12px; margin-bottom: 24px; }
+.metodo-label {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 16px; border: 1.5px solid var(--border); border-radius: var(--radius-sm);
+    cursor: pointer; transition: border-color var(--transition);
+}
+.metodo-label:hover { border-color: var(--blue-500); }
+.metodo-info { display: flex; align-items: center; gap: 12px; font-weight: 600; color: var(--blue-900); }
+.metodo-icons { display: flex; gap: 8px; color: var(--text-500); font-size: 1.2rem; }
+input[type="radio"]:checked + .metodo-label { border-color: var(--orange-500); background: rgba(249,115,22,.03); }
+
+.pago-details { display: none; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border); }
+#metodo-tarjeta:checked ~ .pago-details.tarjeta-info { display: block; }
+#metodo-yape:checked ~ .pago-details.yape-info { display: block; text-align: center; }
+.yape-info img { width: 140px; margin-bottom: 12px; }
+.payment-code-placeholder {
+    width: min(100%, 280px);
+    min-height: 140px;
+    margin-bottom: 12px;
+    padding: 20px;
+    display: grid;
+    place-items: center;
+    gap: 10px;
+    text-align: center;
+    color: var(--text-muted);
+    background: var(--surface-muted);
+    border: 1px dashed var(--border);
+    border-radius: var(--radius-sm);
+}
+.payment-code-placeholder i { font-size: 2rem; color: var(--brand-primary); }
+.payment-code-placeholder span { font-size: .82rem; font-weight: 700; }
+
+@media (max-width: 900px) {
+    .reserva-layout { grid-template-columns: 1fr; }
+    .summary-card { position: static; }
+}
+@media (max-width: 560px) {
+    .form-row { grid-template-columns: 1fr; }
+    .checkout-steps { grid-template-columns: 1fr; }
+    .checkout-panel { padding: 24px; }
+    .passenger-option { grid-template-columns: auto minmax(0, 1fr); }
+    .passenger-option-controls { grid-column: 1 / -1; }
+    .traveler-heading { display: grid; }
+}
+
+/* WayPath V2 reservation flow */
+.reserva-section { padding-block: clamp(28px, 5vw, 64px) clamp(64px, 8vw, 96px); }
+.checkout-steps {
+    max-width: 760px;
+    margin: 0 auto clamp(24px, 4vw, 40px);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+}
+.reserva-layout { grid-template-columns: minmax(0, 1fr) minmax(300px, 360px); gap: clamp(20px, 3vw, 36px); align-items: start; }
+.checkout-panel { padding: clamp(24px, 4vw, 40px); border-radius: var(--radius-md); box-shadow: var(--shadow-md); }
+.checkout-sub { margin-bottom: 24px; }
+.checkout-form { gap: 24px; }
+.form-section {
+    padding: 20px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--surface-muted);
+}
+.form-section h3 { color: var(--text-primary); }
+.form-field label,
+.form-label { color: var(--text-secondary); }
+.passenger-picker { padding: 18px; background: var(--surface); }
+.passenger-option { border-radius: var(--radius-sm); }
+.summary-card { top: calc(var(--navbar-h) + 20px); border-radius: var(--radius-md); box-shadow: var(--shadow-md); }
+.sum-img { height: 180px; }
+
+@media (max-width: 900px) {
+    .reserva-layout { display: flex; flex-direction: column; }
+    .reserva-form-col,
+    .reserva-summary-col { width: 100%; }
+    .reserva-summary-col { order: -1; }
+    .summary-card {
+        display: grid;
+        grid-template-columns: 112px minmax(0, 1fr);
+        column-gap: 18px;
+        align-items: start;
+    }
+    .summary-card h3 { grid-column: 1 / -1; }
+    .sum-img { grid-column: 1; grid-row: 2 / span 4; width: 112px; height: 112px; margin: 0; }
+    .summary-card h4,
+    .summary-card .sum-loc,
+    .summary-card .sum-divider,
+    .summary-card .sum-row,
+    .summary-card .sum-total-row,
+    .summary-card .sum-guarantee,
+    .summary-card .summary-note { grid-column: 2; }
+}
+
+@media (max-width: 560px) {
+    .checkout-steps { gap: 6px; padding: 8px; }
+    .checkout-steps span { padding: 9px 6px; font-size: .76rem; }
+    .checkout-panel { padding: 20px 16px; }
+    .form-section { padding: 16px 12px; }
+    .summary-card { padding: 18px; grid-template-columns: 88px minmax(0, 1fr); column-gap: 14px; }
+    .sum-img { width: 88px; height: 88px; }
+    .summary-card .sum-guarantee,
+    .summary-card .summary-note { grid-column: 1 / -1; }
+}

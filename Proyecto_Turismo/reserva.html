@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reserva tu viaje – WayPath</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/shared.css">
+    <link rel="stylesheet" href="css/reserva.css">
+    <link rel="stylesheet" href="css/accesibilidad.css">
+</head>
+<body>
+<div id="google_translate_element" class="traductor-widget"></div>
+<div class="accessibility-widget">
+    <button id="btn-aumentar-texto" title="Texto grande"><i class="fa-solid fa-plus"></i></button>
+    <button id="btn-reducir-texto"  title="Texto normal"><i class="fa-solid fa-minus"></i></button>
+    <button id="btn-alto-contraste" title="Modo oscuro"><i class="fa-solid fa-moon"></i></button>
+</div>
+
+<header class="wp-navbar">
+    <div class="nav-inner">
+        <a href="index.html" class="wp-logo">Way<span class="accent">Path</span></a>
+        <a href="Destinos.html" class="wp-btn wp-btn-outline" style="padding:6px 14px;font-size:.8rem;">
+            <i class="fa-solid fa-arrow-left"></i> Volver a Destinos
+        </a>
+    </div>
+</header>
+
+<main class="reserva-section">
+    <div class="wp-container">
+        <div class="checkout-steps" aria-label="Progreso de compra">
+            <span class="active"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i> <span data-i18n="booking.steps.booking">Reserva</span></span>
+            <span><i class="fa-solid fa-credit-card" aria-hidden="true"></i> <span data-i18n="booking.steps.payment">Pago</span></span>
+            <span><i class="fa-solid fa-ticket" aria-hidden="true"></i> <span data-i18n="booking.steps.purchase">Compra</span></span>
+        </div>
+        <div class="reserva-layout">
+
+            <div class="reserva-form-col">
+                <div class="checkout-panel">
+                    <h2><i class="fa-solid fa-calendar-check" aria-hidden="true"></i> <span data-i18n="booking.title">Detalles de la reserva</span></h2>
+                    <p class="checkout-sub" data-i18n="booking.subtitle">Completa la información para asegurar tu lugar en esta aventura.</p>
+
+                    <form id="formReserva" class="checkout-form">
+                        <section class="form-section principal-traveler" aria-labelledby="principalTravelerTitle">
+                            <div class="traveler-heading">
+                                <div><h3 id="principalTravelerTitle" data-i18n="booking.travelers.principal">1. Viajero principal</h3>
+                                <p data-i18n="booking.travelers.profileSource">Usaremos los datos verificados de tu perfil.</p></div>
+                                <span class="principal-badge"><i class="fa-solid fa-check" aria-hidden="true"></i> <span data-i18n="booking.travelers.holder">Titular de la reserva</span></span>
+                            </div>
+                            <strong id="principalName">—</strong>
+                            <span><span data-i18n="auth.email">Correo electrónico</span>: <span id="principalEmail">—</span></span>
+                            <span><span data-i18n="booking.personal.phone">Teléfono</span>: <span id="principalPhone">—</span></span>
+                            <label for="principalCategory" data-i18n="booking.passengers.category">Categoría</label>
+                            <select id="principalCategory" class="wp-select">
+                                <option value="ADULTO" data-i18n="booking.passengers.adult">Adulto</option>
+                                <option value="NINO" data-i18n="booking.passengers.child">Niño</option>
+                                <option value="INFANTE" data-i18n="booking.passengers.infant">Infante</option>
+                                <option value="ADULTO_MAYOR" data-i18n="booking.passengers.senior">Adulto mayor</option>
+                            </select>
+                        </section>
+
+                        <div class="form-section">
+                            <h3 data-i18n="booking.trip.title">2. Detalles del viaje</h3>
+                            <div class="wp-alert wp-alert-warning" id="destinoSelectorPanel" hidden>
+                                <strong id="destinoSelectorTitle" data-i18n="booking.destination.required">Selecciona un destino para continuar.</strong>
+                                <p id="destinoSelectorHelp" data-i18n="booking.destination.help">No se creará una reserva hasta que elijas una experiencia disponible.</p>
+                                <label class="sr-only" for="selectorDestinoReserva">Destino</label>
+                                <select class="wp-select" id="selectorDestinoReserva"></select>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-field">
+                                    <label for="resFecha" data-i18n="booking.trip.startDate">Fecha de inicio</label>
+                                    <select class="wp-input" id="resFecha" required disabled>
+                                        <option value="">Seleccione primero un destino o paquete.</option>
+                                    </select>
+                                </div>
+                                <div class="form-field reservation-travelers-count">
+                                    <span class="form-label" data-i18n="booking.passengers.count">Viajeros seleccionados</span>
+                                    <strong id="resPasajerosCount" aria-live="polite">1</strong>
+                                </div>
+                            </div>
+                            <fieldset class="passenger-picker" id="passengerPicker">
+                                <legend data-i18n="booking.travelers.title">3. Viajeros</legend>
+                                <p id="travelerCountLabel" class="passenger-picker-help" aria-live="polite">1 viajero</p>
+                                <div id="companionList" class="companion-list"></div>
+                                <button id="addCompanion" class="wp-btn wp-btn-outline" type="button">
+                                    <i class="fa-solid fa-user-plus" aria-hidden="true"></i> <span data-i18n="booking.travelers.addCompanion">Agregar acompañante</span>
+                                </button>
+                            </fieldset>
+                            <div class="form-field">
+                                <label for="resObservaciones" data-i18n="booking.notes.label">Requerimientos especiales (Opcional)</label>
+                                <textarea class="wp-textarea" id="resObservaciones" placeholder="Alergias, necesidades de movilidad..." data-i18n-placeholder="booking.notes.placeholder"></textarea>
+                            </div>
+                        </div>
+
+                        <button type="submit" id="continueToPayment" class="wp-btn wp-btn-primary" disabled style="width:100%;justify-content:center;font-size:1rem;padding:14px;">
+                            <span data-i18n="booking.continue">Continuar al pago</span> <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="reserva-summary-col">
+                <div class="summary-card" id="summaryCard">
+                    <h3 data-i18n="booking.summary.title">Resumen de reserva</h3>
+                    <img id="sumImg" src="Img/waypath-placeholder.svg" alt="" class="sum-img">
+                    <h4 id="sumDestino">—</h4>
+                    <p><span data-i18n="booking.summary.experience">Experiencia</span>: <strong id="sumPaquete">—</strong></p>
+                    <p class="sum-loc"><i class="fa-solid fa-location-dot"></i> Perú</p>
+                    <div class="sum-divider"></div>
+                    <div class="sum-row">
+                        <span data-i18n="booking.summary.unitPrice">Precio por persona</span>
+                        <span id="sumPrecioUnitario">S/ 0</span>
+                    </div>
+                    <div class="sum-row">
+                        <span data-i18n="booking.summary.travelers">Viajeros</span>
+                        <span id="sumPasajerosNum">1</span>
+                    </div>
+                    <div class="sum-divider"></div>
+                    <div class="sum-total-row">
+                        <span data-i18n="booking.summary.total">Total a pagar</span>
+                        <span id="sumTotal">S/ 0</span>
+                    </div>
+                    <div class="sum-guarantee">
+                        <i class="fa-solid fa-clock" aria-hidden="true"></i> <span data-i18n="booking.summary.pendingPayment">La reserva quedará pendiente de pago.</span>
+                    </div>
+                    <div class="summary-note" data-i18n="booking.summary.note">La reserva se confirma cuando el pago sea aprobado.</div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</main>
+
+<script src="js/accesibilidad.js"></script>
+<script type="module" src="js/i18n.js"></script>
+<script type="module" src="js/reserva.js"></script>
+<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+</body>
+</html>

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi cuenta - WayPath</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/shared.css">
+    <link rel="stylesheet" href="css/account.css">
+    <link rel="stylesheet" href="css/accesibilidad.css">
+</head>
+<body>
+<a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+<div id="google_translate_element" class="traductor-widget"></div>
+<div class="accessibility-widget">
+    <button id="btn-aumentar-texto" title="Texto grande"><i class="fa-solid fa-plus"></i></button>
+    <button id="btn-reducir-texto" title="Texto normal"><i class="fa-solid fa-minus"></i></button>
+    <button id="btn-alto-contraste" title="Modo oscuro"><i class="fa-solid fa-moon"></i></button>
+</div>
+
+<header class="wp-navbar" role="banner">
+    <div class="nav-inner">
+        <a href="index.html" class="wp-logo">Way<span class="accent">Path</span></a>
+        <nav class="wp-nav-links" aria-label="Menu principal"></nav>
+        <a href="login.html" class="wp-btn-login desktop login-btn"><i class="fa-regular fa-user"></i> Iniciar sesion</a>
+        <button class="wp-hamburger" id="hamburger" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+</header>
+<nav class="wp-mobile-menu" id="mobileMenu" aria-label="Menu movil"></nav>
+
+<main class="account-shell">
+    <section class="account-hero" id="main-content">
+        <div>
+            <span class="section-tag"><i class="fa-solid fa-user-shield" aria-hidden="true"></i> Area cliente</span>
+            <h1 data-i18n="account.title">Mi cuenta</h1>
+            <p data-i18n="account.subtitle">Gestiona tu perfil, documentos, direcciones y preferencias para reservar con menos fricción.</p>
+        </div>
+        <button id="logout" type="button" class="wp-btn wp-btn-outline account-logout" disabled>
+            <i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i> <span data-i18n="account.logout">Cerrar sesión</span>
+        </button>
+    </section>
+    <nav class="account-progress" aria-label="Modulos de cuenta">
+        <a href="#profileSection"><i class="fa-solid fa-id-card" aria-hidden="true"></i> <span data-i18n="account.profile.tab">Perfil</span></a>
+        <a href="#documentsSection"><i class="fa-solid fa-file-shield" aria-hidden="true"></i> <span data-i18n="account.documents.tab">Documentos</span></a>
+        <a href="#addressesSection"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> <span data-i18n="account.addresses.tab">Direcciones</span></a>
+        <a href="#preferencesSection"><i class="fa-solid fa-sliders" aria-hidden="true"></i> <span data-i18n="account.preferences.tab">Preferencias</span></a>
+    </nav>
+    <p id="accountMessage" class="auth-message" role="status" aria-live="polite">Cargando cuenta...</p>
+    <div id="accountContent" hidden>
+        <section class="account-section account-section-wide" id="profileSection">
+            <h2 data-i18n="account.user.title">Usuario</h2>
+            <p id="accountEmail" class="account-email"></p>
+            <form id="profileForm">
+                <label for="name" data-i18n="account.user.name">Nombre</label>
+                <input id="name" class="wp-input" required maxlength="100" autocomplete="name">
+                <button type="submit" class="wp-btn wp-btn-primary">
+                    <i class="fa-solid fa-floppy-disk" aria-hidden="true"></i> <span data-i18n="common.save">Guardar</span>
+                </button>
+            </form>
+        </section>
+        <section class="account-section account-section-wide" id="clientProfileSection">
+            <h2 data-i18n="account.profile.title">Perfil de cliente</h2>
+            <form id="clientProfileForm" class="account-grid">
+                <label for="clientNames" data-i18n="account.passengers.names">Nombres</label>
+                <input id="clientNames" class="wp-input" required maxlength="120" autocomplete="given-name">
+                <label for="clientLastNames" data-i18n="account.passengers.lastNames">Apellidos</label>
+                <input id="clientLastNames" class="wp-input" required maxlength="120" autocomplete="family-name">
+                <label for="clientPhone" data-i18n="booking.personal.phone">Teléfono</label>
+                <input id="clientPhone" class="wp-input" maxlength="30" autocomplete="tel">
+                <label for="clientBirthDate" data-i18n="account.passengers.birthDate">Fecha de nacimiento</label>
+                <input id="clientBirthDate" class="wp-input" type="date" autocomplete="bday">
+                <label for="clientGender" data-i18n="account.profile.gender">Género</label>
+                <select id="clientGender" class="wp-input">
+                    <option value="">Prefiero no indicar</option>
+                    <option value="MASCULINO">Masculino</option>
+                    <option value="FEMENINO">Femenino</option>
+                    <option value="OTRO">Otro</option>
+                    <option value="NO_DECLARA">No declara</option>
+                </select>
+                <button type="submit" class="wp-btn wp-btn-primary">
+                    <i class="fa-solid fa-id-card" aria-hidden="true"></i> <span data-i18n="account.profile.save">Guardar perfil</span>
+                </button>
+            </form>
+        </section>
+        <section class="account-section account-section-wide" id="passengersSection" aria-labelledby="passengersTitle" hidden>
+            <div class="account-section-heading">
+                <div>
+                    <h2 id="passengersTitle"><i class="fa-solid fa-users" aria-hidden="true"></i> <span data-i18n="account.passengers.title">Pasajeros</span></h2>
+                    <p data-i18n="account.passengers.description">Registra a las personas que podrás seleccionar al reservar un viaje.</p>
+                </div>
+                <a class="wp-btn wp-btn-outline" href="reserva.html"><span data-i18n="account.passengers.goBooking">Ir a reservar</span></a>
+            </div>
+            <div id="passengersStatus" class="account-collection-status" role="status" aria-live="polite" data-i18n="account.passengers.loading">Cargando pasajeros...</div>
+            <div id="passengersList" class="account-list" aria-live="polite"></div>
+            <form id="passengerForm" class="account-grid">
+                <label for="passengerNames" data-i18n="account.passengers.names">Nombres</label>
+                <input id="passengerNames" class="wp-input" required maxlength="120" autocomplete="given-name">
+                <label for="passengerLastNames" data-i18n="account.passengers.lastNames">Apellidos</label>
+                <input id="passengerLastNames" class="wp-input" required maxlength="120" autocomplete="family-name">
+                <label for="passengerBirthDate" data-i18n="account.passengers.birthDate">Fecha de nacimiento</label>
+                <input id="passengerBirthDate" class="wp-input" type="date" autocomplete="bday" aria-describedby="passengerBirthDateHint" required>
+                <span id="passengerBirthDateHint" class="account-form-hint" data-i18n="account.passengers.birthDateHint">Debe ser una fecha anterior a hoy.</span>
+                <label for="passengerRequirements" data-i18n="account.passengers.requirements">Requerimientos especiales</label>
+                <textarea id="passengerRequirements" class="wp-input" maxlength="500" rows="3" data-i18n-placeholder="account.passengers.requirementsPlaceholder" placeholder="Alergias, movilidad u otra información relevante"></textarea>
+                <p class="account-form-hint" data-i18n="account.passengers.apiNotice">Podrás seleccionar y clasificar a cada pasajero durante la reserva.</p>
+                <button type="submit" class="wp-btn wp-btn-primary">
+                    <i class="fa-solid fa-user-plus" aria-hidden="true"></i> <span data-i18n="account.passengers.add">Agregar pasajero</span>
+                </button>
+            </form>
+        </section>
+        <section class="account-section" id="documentsSection">
+            <h2 data-i18n="account.documents.title">Documentos</h2>
+            <div id="documentsList" class="account-list"></div>
+            <form id="documentForm" class="account-grid">
+                <input id="documentId" type="hidden">
+                <label for="documentType">Tipo</label>
+                <select id="documentType" class="wp-input" required></select>
+                <label for="documentNumber">Numero</label>
+                <input id="documentNumber" class="wp-input" required maxlength="40">
+                <label for="documentCountry">Pais de emision</label>
+                <select id="documentCountry" class="wp-input"></select>
+                <label for="documentExpiration">Fecha de vencimiento</label>
+                <input id="documentExpiration" class="wp-input" type="date">
+                <label class="account-check">
+                    <input id="documentMain" type="checkbox"> Principal
+                </label>
+                <button type="submit" class="wp-btn wp-btn-primary">
+                    <i class="fa-solid fa-file-shield" aria-hidden="true"></i> <span data-i18n="account.documents.save">Guardar documento</span>
+                </button>
+            </form>
+        </section>
+        <section class="account-section" id="addressesSection">
+            <h2 data-i18n="account.addresses.title">Direcciones</h2>
+            <div id="addressesList" class="account-list"></div>
+            <form id="addressForm" class="account-grid">
+                <input id="addressId" type="hidden">
+                <label for="addressCity">Ciudad</label>
+                <select id="addressCity" class="wp-input" required></select>
+                <label for="addressLine">Direccion</label>
+                <input id="addressLine" class="wp-input" required maxlength="250" autocomplete="street-address">
+                <label for="addressPostalCode">Codigo postal</label>
+                <input id="addressPostalCode" class="wp-input" maxlength="20" autocomplete="postal-code">
+                <label class="account-check">
+                    <input id="addressMain" type="checkbox"> Principal
+                </label>
+                <button type="submit" class="wp-btn wp-btn-primary">
+                    <i class="fa-solid fa-location-dot" aria-hidden="true"></i> <span data-i18n="account.addresses.save">Guardar dirección</span>
+                </button>
+            </form>
+        </section>
+        <section class="account-section account-section-wide" id="preferencesSection">
+            <h2 data-i18n="account.preferences.title">Preferencias</h2>
+            <form id="preferencesForm" class="account-grid">
+                <label for="preferredLanguage">Idioma</label>
+                <input id="preferredLanguage" class="wp-input" required maxlength="10" value="es">
+                <label for="preferredCurrency">Moneda</label>
+                <select id="preferredCurrency" class="wp-input"></select>
+                <label class="account-check">
+                    <input id="receivePromotions" type="checkbox" checked> Recibir promociones
+                </label>
+                <label class="account-check">
+                    <input id="requiresAccessibility" type="checkbox"> Requiere accesibilidad
+                </label>
+                <label for="preferenceNotes">Observaciones</label>
+                <textarea id="preferenceNotes" class="wp-input" maxlength="500" rows="4"></textarea>
+                <button type="submit" class="wp-btn wp-btn-primary">
+                    <i class="fa-solid fa-sliders" aria-hidden="true"></i> <span data-i18n="account.preferences.save">Guardar preferencias</span>
+                </button>
+            </form>
+        </section>
+        <section class="account-section">
+            <h2>Cambiar contrasena</h2>
+            <form id="passwordForm">
+                <label for="currentPassword">Contrasena actual</label>
+                <input id="currentPassword" class="wp-input" type="password" required maxlength="128" autocomplete="current-password">
+                <label for="newPassword">Nueva contraseña (mínimo 8 caracteres)</label>
+                <input id="newPassword" class="wp-input" type="password" required minlength="12" maxlength="128" autocomplete="new-password">
+                <button type="submit" class="wp-btn wp-btn-primary">
+                    <i class="fa-solid fa-key" aria-hidden="true"></i> Cambiar contrasena
+                </button>
+            </form>
+        </section>
+    </div>
+</main>
+<footer class="wp-footer" role="contentinfo"></footer>
+<script src="js/accesibilidad.js"></script>
+<script src="js/navbar.js"></script>
+<script type="module" src="js/cuenta.js"></script>
+<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+</body>
+</html>

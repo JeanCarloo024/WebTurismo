@@ -1,0 +1,321 @@
+:root{
+    --blue: #0b2a4a;
+    --orange: #ff7a00;
+    --muted: #8a97a6;
+}
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', system-ui, sans-serif;
+}
+
+body {
+    background: #f4f6f8;
+    min-height: 100dvh;
+}
+
+.login-container{
+    width: 100%;
+    min-height: 100dvh;
+    display: flex;
+}
+
+.left-panel{
+    width: 48%;
+    position: relative;
+    background-image: url("../img/machupichu-login.jpg"); 
+    background-size: cover;
+    background-position: center;
+}
+
+.left-panel::before{
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(11,42,74,.20);
+}
+
+.logo-login{
+    position: absolute;
+    top: 35px;
+    left: 35px;
+    z-index: 2;
+    font-size: 48px;
+    font-weight: 700;
+    font-style: italic;
+}
+
+.blue{ color: white; }
+.orange{ color: var(--orange); }
+
+.overlay-content{
+    position: absolute;
+    z-index: 2;
+    left: 70px;
+    top: 140px;
+    color: white;
+}
+
+.overlay-content h2{ font-size: 60px; line-height: 1; }
+.overlay-content h1{ font-size: 70px; line-height: 1; color: var(--orange); }
+.overlay-content p{ margin-top: 20px; max-width: 320px; font-size: 22px; }
+
+.right-panel{
+    width: 52%;
+    background: white;
+    display: flex;
+    flex-direction: column;
+    padding: 50px 70px;
+}
+
+.top-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+.back-link {
+    color: var(--muted);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 16px;
+    transition: color 0.3s;
+}
+
+.back-link i {
+    margin-right: 5px;
+}
+
+.back-link:hover {
+    color: var(--orange); 
+}
+
+.register-link {
+    text-align: right;
+}
+
+.register-link a {
+    color: var(--blue);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.right-panel h1{
+    margin-top: 40px;
+    color: var(--blue);
+    font-size: 52px;
+}
+
+form{ margin-top: 40px; }
+
+label{
+    display: block;
+    margin-bottom: 8px;
+    font-size: 18px;
+    color: var(--blue);
+}
+
+input{
+    width: 100%;
+    padding: 18px;
+    border: 1px solid #d7dee7;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    font-size: 16px;
+    outline: none;
+}
+input:focus { border-color: var(--orange); }
+
+.forgot{
+    text-align: right;
+    margin-bottom: 30px;
+}
+
+.forgot a{
+    text-decoration: none;
+    color: var(--blue);
+}
+
+button{
+    width: 100%;
+    padding: 18px;
+    border: none;
+    border-radius: 12px;
+    background: var(--orange);
+    color: white;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+button:hover { background: #e06612; }
+
+.divider{
+    margin: 50px 0;
+    border-top: 1px solid #e5e5e5;
+}
+
+.terms{
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+}
+
+.shield { 
+    font-size: 38px; 
+    color: #4ade80; 
+}
+.terms p{
+    color: var(--blue);
+    line-height: 1.6;
+}
+
+.terms a{
+    color: var(--orange);
+    text-decoration: none;
+    font-weight: 600;
+}
+@media (max-width: 900px) {
+    .login-container { flex-direction: column; }
+    .left-panel { width: 100%; min-height: 300px; }
+    .right-panel { width: 100%; padding: 40px 30px; }
+    .overlay-content h2 { font-size: 40px; }
+    .overlay-content h1 { font-size: 50px; }
+}
+
+/* Soporte para Modo Oscuro (Alto Contraste) */
+body.high-contrast .right-panel {
+    background: #1e293b;
+}
+
+body.high-contrast .right-panel h1,
+body.high-contrast .right-panel label,
+body.high-contrast .right-panel p,
+body.high-contrast .terms p {
+    color: #f8fafc;
+}
+
+body.high-contrast .back-link,
+body.high-contrast .forgot a,
+body.high-contrast .register-link,
+body.high-contrast .register-link a {
+    color: #94a3b8;
+}
+
+body.high-contrast .back-link:hover,
+body.high-contrast .forgot a:hover,
+body.high-contrast .register-link a:hover {
+    color: #fb923c;
+}
+
+body.high-contrast .terms a {
+    color: #fb923c;
+}
+
+body.high-contrast .terms a:hover {
+    color: #fdba74;
+}
+
+/* WayPath V2 authentication shell */
+.login-body,
+.login-body * { font-family: var(--font); }
+
+.login-body {
+    background: var(--surface-muted);
+    color: var(--text-primary);
+    display: flex;
+    flex-direction: column;
+}
+
+.login-container {
+    width: min(calc(100% - 40px), 1120px);
+    min-height: 690px;
+    margin: clamp(28px, 5vw, 64px) auto;
+    display: grid;
+    grid-template-columns: minmax(340px, .82fr) minmax(430px, 1.18fr);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    background: var(--surface-raised);
+    box-shadow: var(--shadow-lg);
+}
+
+.left-panel {
+    width: auto;
+    min-width: 0;
+    background-image: url("../Img/machupichu-login.jpg");
+}
+.left-panel::before { background: linear-gradient(180deg, rgba(0,26,61,.16), rgba(0,26,61,.82)); }
+.logo-login { top: 28px; left: 32px; font-size: clamp(2rem, 4vw, 2.7rem); }
+.overlay-content { left: 32px; right: 32px; top: auto; bottom: 48px; }
+.overlay-content h2 { font-size: clamp(2rem, 4vw, 3.1rem); line-height: 1.05; }
+.overlay-content h1 { font-size: clamp(2.4rem, 5vw, 4rem); line-height: 1.05; }
+.overlay-content p { margin-top: 16px; max-width: 390px; font-size: 1.05rem; line-height: 1.65; }
+
+.right-panel {
+    width: auto;
+    min-width: 0;
+    padding: clamp(36px, 5vw, 64px);
+    background: var(--surface-raised);
+    color: var(--text-primary);
+}
+.top-actions { gap: 20px; }
+.back-link { color: var(--text-muted); font-size: .9rem; }
+.register-link { color: var(--text-secondary); font-size: .9rem; }
+.register-link a { color: var(--brand-primary); }
+.right-panel h1 { margin-top: 44px; color: var(--text-primary); font-size: clamp(2.2rem, 5vw, 3.5rem); line-height: 1.1; letter-spacing: -.04em; }
+.login-body form { margin-top: 32px; }
+.login-body label { margin-bottom: 7px; font-size: .88rem; font-weight: 700; color: var(--text-secondary); }
+.login-body input {
+    min-height: 52px;
+    margin-bottom: 20px;
+    padding: 13px 15px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    color: var(--text-primary);
+    font-size: 1rem;
+}
+.login-body input:focus { border-color: var(--brand-accent); }
+.forgot { margin-bottom: 24px; }
+.forgot a { color: var(--brand-primary); font-size: .9rem; font-weight: 700; }
+.login-body form button[type="submit"] {
+    width: 100%;
+    min-height: 52px;
+    padding: 13px 20px;
+    border-radius: var(--radius-full);
+    background: linear-gradient(135deg, var(--orange-500), var(--orange-400));
+    color: #fff;
+    font-size: 1rem;
+    box-shadow: 0 6px 18px rgba(249,115,22,.25);
+}
+.login-body form button[type="submit"]:hover { background: linear-gradient(135deg, #ea580c, var(--orange-500)); }
+.divider { margin: 36px 0 28px; border-color: var(--border); }
+.terms { gap: 14px; }
+.shield { font-size: 1.65rem; }
+.terms p { color: var(--text-secondary); font-size: .86rem; }
+
+@media (max-width: 820px) {
+    .login-container { grid-template-columns: 1fr; min-height: auto; }
+    .left-panel { width: auto; min-height: 210px; }
+    .logo-login { top: 22px; left: 24px; }
+    .overlay-content { left: 24px; right: 24px; bottom: 24px; }
+    .overlay-content h2 { display: inline; font-size: 1.8rem; }
+    .overlay-content h1 { display: inline; font-size: 1.8rem; }
+    .overlay-content p { margin-top: 8px; font-size: .92rem; }
+    .right-panel { width: auto; padding: 32px 24px; }
+    .right-panel h1 { margin-top: 28px; }
+}
+
+@media (max-width: 480px) {
+    .login-container { width: calc(100% - 24px); margin: 20px auto 32px; }
+    .left-panel { min-height: 172px; }
+    .overlay-content p { max-width: 300px; }
+    .right-panel { padding: 28px 20px; }
+    .top-actions { align-items: flex-start; }
+    .register-link { max-width: 150px; }
+    .divider { margin-block: 28px 22px; }
+}
